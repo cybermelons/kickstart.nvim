@@ -1913,6 +1913,9 @@ end
 -- Set up the keymapping (change the key combination as needed)
 vim.keymap.set('n', '<leader>rd', DumpRepoContents, { desc = 'Dump repository to wiki file' })
 
+-- Run current file by filetype (also used by vscode.lua)
+vim.keymap.set('n', '<leader>x', require 'run_file', { desc = 'Run current file' })
+
 -- Disable auto-commenting when pressing o/O
 vim.api.nvim_create_autocmd("BufEnter", {
   callback = function()
