@@ -7,7 +7,7 @@
 --                                              svelte, bashls, jsonls, yamlls,
 --                                              html, marksman)
 --   Python LSP:             python3 + pip     (pylsp)
---   Formatters (conform):   prettier/prettierd (npm), stylua, codespell, gdformat
+--   Formatters (conform):   prettier/prettierd (npm), stylua, codespell, gdformat, ruff (uv tool install ruff)
 --   Godot LSP:              netcat            (or ncat — Windows)
 --   Telescope fzf-native:   make + cc         (built once at install)
 --
@@ -1019,6 +1019,7 @@ require('lazy').setup({
     opts = {
       formatters_by_ft = {
         lua = { 'stylua', 'trim_whitespace' },
+        python = { 'ruff_format' },
         -- Use the "*" filetype to run formatters on all filetypes.
         ['*'] = { 'codespell' },
         -- Use the "_" filetype to run formatters on filetypes that don't
