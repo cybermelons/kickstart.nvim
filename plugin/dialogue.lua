@@ -2,6 +2,7 @@
 --   <leader>sc  pick any scene in the project (Telescope)
 --   gd          on "=> name" / "=>< name": jump to that scene (<C-o> back)
 --   ]] / [[     next / previous scene in the file
+--   LSP (dialogue_ls) gives diagnostics, outline and completion; see bottom
 vim.filetype.add { extension = { dialogue = 'dialogue' } }
 
 vim.keymap.set('n', '<leader>sc', function()
@@ -30,3 +31,10 @@ vim.api.nvim_create_autocmd('FileType', {
     map('[[', function() vim.fn.search('^\\~ ', 'sbW') end, 'Previous scene')
   end,
 })
+
+-- dialogue-lsp (cybermelon/scene-explorer): jump-to-scene, outline, completion after =>, unknown-jump warnings.
+local lsp = vim.fn.expand '~/repos/scene-explorer/dialogue-lsp.mjs'
+if vim.fn.filereadable(lsp) == 1 then
+  vim.lsp.config('dialogue_ls', { cmd = { 'node', lsp }, filetypes = { 'dialogue' }, root_markers = { 'project.godot', '.git' } })
+  vim.lsp.enable 'dialogue_ls'
+end
